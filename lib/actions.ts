@@ -5,6 +5,10 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { redirect } from "next/navigation";
 import { Hymn, SpeakerItem, WardBusinessItem } from "@/lib/types";
+import { signIn } from "@/auth";
+import { AuthError } from "next-auth";
+import { auth } from "@/auth";
+// import { db } from '@/lib/db'; // your database client
 
 const MeetingFormSchema = z.object({
   date: z.string().min(1, "Date is required."),
@@ -83,7 +87,18 @@ export type State = {
   message?: string | null;
 };
 
+export type User = {
+  id: string;
+  name: string | null;
+  email: string;
+  password_hash: string;
+  role: string;
+  created_at: Date;
+};
+
 export async function deleteMeeting(id: string) {
+  await requireOwnerSession();
+
   try {
     await sql`
     DELETE FROM meetings
@@ -103,6 +118,8 @@ export async function createMeeting(
   prevState: State,
   formData: FormData,
 ): Promise<State> {
+  await requireOwnerSession();
+
   const raw = {
     date: formData.get("date"),
     meetingType: formData.get("meetingType"),
@@ -269,7 +286,7 @@ export async function createMeeting(
     throw new Error("Database Error: Unable to create meeting.");
   }
 
-  console.log("Created project succesfuly!");
+  console.log("Created meeting succesfuly!");
 
   revalidatePath("/meetings");
   redirect("/meetings");
@@ -280,6 +297,8 @@ export async function updateMeeting(
   prevState: State,
   formData: FormData,
 ): Promise<State> {
+  await requireOwnerSession();
+
   const raw = {
     date: formData.get("date"),
     meetingType: formData.get("meetingType"),
@@ -449,4 +468,39 @@ export async function updateMeeting(
   revalidatePath(`/meetings/${id}`);
 
   redirect("/meetings");
+}
+
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData,
+) {
+  try {
+    await signIn("credentials", formData);
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case "CredentialsSignin":
+          return "Invalid email or password.";
+        default:
+          return "Something went wrong.";
+      }
+    }
+    throw error; // re-throw so Next.js handles redirects correctly
+  }
+}
+
+async function requireOwnerSession() {
+  const session = await auth();
+  if (!session?.user) throw new Error("Not authenticated");
+  return session;
+}
+
+export async function getUserByEmail(email: string): Promise<User | undefined> {
+  const result = await sql<User>`
+    SELECT *
+    FROM users
+    WHERE email = ${email}
+  `;
+
+  return result.rows[0];
 }

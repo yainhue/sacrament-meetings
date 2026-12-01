@@ -1,13 +1,13 @@
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
+import { SessionProvider } from "next-auth/react";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
 });
-
 
 export const metadata: Metadata = {
   title: "Sacrament Meeting Planner",
@@ -20,8 +20,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body className={dmSans.className}>
-        <Header today={today}/>
-        {children}
+        <Header today={today} />
+        <SessionProvider>{children}</SessionProvider>
         <Footer />
       </body>
     </html>
