@@ -1,4 +1,3 @@
-// components/sign-out-button.tsx
 import { signOut } from "@/auth";
 
 export function SignOutButton() {

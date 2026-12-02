@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 interface NavLinksProps {
-  role: string;
+  role: string | undefined;
 }
 
 export default function NavLinks({ role }: NavLinksProps) {
@@ -28,15 +28,40 @@ export default function NavLinks({ role }: NavLinksProps) {
       </Link>
       <Link
         href="/meetings/current"
-        className={pathname === "/meeting/1" ? "active" : ""}
-        aria-current={pathname === "/meeting/1" ? "page" : undefined}
+        className={pathname === "/meeting/current" ? "active" : ""}
+        aria-current={pathname === "/meeting/current" ? "page" : undefined}
       >
         Current Meeting
       </Link>
       {role == "admin" ? (
-        <p>hola mi gente {role}</p>
+        <Link
+          href="/dashboard"
+          className={pathname === "/dashboard" ? "active" : ""}
+          aria-current={pathname === "/dashboard" ? "page" : undefined}
+        >
+          Dashboard
+        </Link>
       ) : (
-        <p>no es admin.. es {role}</p>
+        <></>
+      )}
+      {role ? (
+        <Link
+          href="/signout"
+          className={pathname === "/signout" ? "active" : ""}
+          aria-current={pathname === "/signout" ? "page" : undefined}
+        >
+          Sign out
+        </Link>
+      ) : (
+        <>
+          <Link
+            href="/login"
+            className={pathname === "/login" ? "active" : ""}
+            aria-current={pathname === "/login" ? "page" : undefined}
+          >
+            Login
+          </Link>
+        </>
       )}
     </nav>
   );

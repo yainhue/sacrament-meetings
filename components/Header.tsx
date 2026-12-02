@@ -36,11 +36,7 @@ interface NavLinksWithRoleProps {
 
 async function NavLinksWithRole() {
   const session = await auth();
-  console.log(session);
-  // console.log(session?.user.name);
-  // console.log(session?.user.id);
-  // console.log(session?.user.role);
 
   // if role is not found, set the default as "user"
-  return <NavLinks role={session?.user?.role ?? "user"}></NavLinks>;
+  return <NavLinks role={session?.user?.role}></NavLinks>;
 }

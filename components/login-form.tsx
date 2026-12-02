@@ -11,14 +11,21 @@ export function LoginForm() {
   );
 
   return (
-    <form action={formAction}>
-      <div>
+    <form action={formAction} className="flex flex-col gap-5">
+      <div className="flex justify-between items-center">
         <label htmlFor="email">Email</label>
-        <input id="email" type="email" name="email" required />
+        <input
+          className="w-70 ml-2"
+          id="email"
+          type="email"
+          name="email"
+          required
+        />
       </div>
-      <div>
+      <div className="flex justify-between items-center">
         <label htmlFor="password">Password</label>
         <input
+          className="w-70 ml-2"
           id="password"
           type="password"
           name="password"
@@ -26,7 +33,11 @@ export function LoginForm() {
           required
         />
       </div>
-      <button aria-disabled={isPending} type="submit">
+      <button
+        className="primary-button mt-5"
+        aria-disabled={isPending}
+        type="submit"
+      >
         {isPending ? "Signing in..." : "Sign In"}
       </button>
       {errorMessage && <p role="alert">{errorMessage}</p>}
