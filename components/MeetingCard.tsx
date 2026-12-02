@@ -1,4 +1,3 @@
-import { deleteMeeting } from "@/lib/actions";
 import { SacramentMeeting } from "@/lib/types";
 import Link from "next/link";
 
@@ -25,11 +24,6 @@ export default function ProjectCard({ meeting }: MeetingCardProps) {
         >
           »
         </Link>
-        <form action={deleteMeeting.bind(null, meeting.id.toString())}>
-          <button type="submit" className="secondary-button text-2xl font-bold">
-            ✕
-          </button>
-        </form>
       </div>
     </article>
   );

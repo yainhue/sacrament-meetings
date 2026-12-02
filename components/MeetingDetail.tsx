@@ -1,12 +1,14 @@
 import { getMeetingById } from "@/lib/meetings-db";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { deleteMeeting } from "@/lib/actions";
 
 interface MeetingDetailProps {
   id: number;
+  role: "user" | "admin";
 }
 
-export default async function MeetingDetail({ id }: MeetingDetailProps) {
+export default async function MeetingDetail({ id, role }: MeetingDetailProps) {
   const meeting = await getMeetingById(id);
 
   if (!meeting || meeting == null) {
@@ -23,20 +25,27 @@ export default async function MeetingDetail({ id }: MeetingDetailProps) {
           <p className="font-semibold text-xl">{meeting.date}</p>
           <h4 className="font-semibold">{meetingTypeCapitalized} Meeting</h4>
         </div>
-        <div className="flex flex-row gap-6">
-          <Link
-            className="secondary-button"
-            href={`/meetings/${meeting.id}/edit`}
-          >
-            Edit
-          </Link>
-          <Link
-            className="secondary-button"
-            href={`/meetings/${meeting.id}/delete`}
-          >
-            Delete
-          </Link>
-        </div>
+        {role == "admin" ? (
+          <div className="flex flex-row gap-6 items-center">
+            <div>
+              <Link
+                className="secondary-button"
+                href={`/meetings/${meeting.id}/edit`}
+              >
+                Edit
+              </Link>
+            </div>
+            <div>
+              <form action={deleteMeeting.bind(null, meeting.id.toString())}>
+                <button type="submit" className="secondary-button">
+                  Delete
+                </button>
+              </form>
+            </div>
+          </div>
+        ) : (
+          <></>
+        )}
       </div>
       <div className="border rounded-lg overflow-hidden">
         <div className="grid grid-cols-[180px_1fr] border-b">
