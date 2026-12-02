@@ -92,7 +92,7 @@ export type User = {
   name: string | null;
   email: string;
   password_hash: string;
-  role: string;
+  role: "user" | "admin";
   created_at: Date;
 };
 

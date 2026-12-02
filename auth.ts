@@ -1,4 +1,3 @@
-// auth.ts  (project root)
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
@@ -8,27 +7,61 @@ import { getUserByEmail } from "@/lib/actions";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
+
   providers: [
     Credentials({
       async authorize(credentials) {
         const parsed = z
-          .object({ email: z.email(), password: z.string().min(6) })
+          .object({
+            email: z.email(),
+            password: z.string().min(6),
+          })
           .safeParse(credentials);
 
         if (!parsed.success) return null;
 
         const { email, password } = parsed.data;
+
         const user = await getUserByEmail(email);
+
+        console.log(user);
+
         if (!user) return null;
 
         const passwordsMatch = await bcrypt.compare(
           password,
           user.password_hash,
         );
-        if (passwordsMatch) return user;
 
-        return null;
+        if (!passwordsMatch) return null;
+
+        return {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          role: user.role, // admin | user
+        };
       },
     }),
   ],
+
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.role = user.role;
+      }
+
+      return token;
+    },
+
+    async session({ session, token }) {
+      if (session.user) {
+        session.user.id = token.id as string;
+        session.user.role = token.role as "admin" | "user";
+      }
+
+      return session;
+    },
+  },
 });

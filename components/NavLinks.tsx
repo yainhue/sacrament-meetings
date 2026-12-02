@@ -1,34 +1,43 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-export default function NavLinks() {
+interface NavLinksProps {
+  role: string;
+}
+
+export default function NavLinks({ role }: NavLinksProps) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Primary" className='flex gap-6'>
+    <nav aria-label="Primary" className="flex gap-6">
       <Link
         href="/"
-        className={pathname === '/' ? 'active' : ''}
-        aria-current={pathname === '/' ? 'page' : undefined}
+        className={pathname === "/" ? "active" : ""}
+        aria-current={pathname === "/" ? "page" : undefined}
       >
         Home
       </Link>
       <Link
         href="/meetings"
-        className={pathname === '/meetings' ? 'active' : ''}
-        aria-current={pathname === '/meetings' ? 'page' : undefined}
+        className={pathname === "/meetings" ? "active" : ""}
+        aria-current={pathname === "/meetings" ? "page" : undefined}
       >
-       Meetings
+        Meetings
       </Link>
-            <Link
+      <Link
         href="/meetings/current"
-        className={pathname === '/meeting/1' ? 'active' : ''}
-        aria-current={pathname === '/meeting/1' ? 'page' : undefined}
+        className={pathname === "/meeting/1" ? "active" : ""}
+        aria-current={pathname === "/meeting/1" ? "page" : undefined}
       >
-       Current Meeting
+        Current Meeting
       </Link>
+      {role == "admin" ? (
+        <p>hola mi gente {role}</p>
+      ) : (
+        <p>no es admin.. es {role}</p>
+      )}
     </nav>
   );
 }
