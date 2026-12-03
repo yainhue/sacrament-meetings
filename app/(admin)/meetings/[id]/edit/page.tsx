@@ -3,6 +3,11 @@ export const instant = false;
 import EditMeetingForm from "@/components/EditMeetingForm";
 import { getMeetingById } from "@/lib/meetings-db";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Edit Meeting",
+};
 
 export default async function Page({
   params,

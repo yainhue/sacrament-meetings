@@ -2,6 +2,11 @@ import MeetingDetail from "@/components/MeetingDetail";
 import Loading from "@/app/(public)/meetings/loading";
 import { Suspense } from "react";
 import { auth } from "@/auth";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Meeting details",
+};
 
 // disable instant loading because this page cannot be instant, it depends on dynamic data fetching
 export const instant = false;

@@ -30,10 +30,6 @@ export default function Header({ today }: HeaderProps) {
   );
 }
 
-interface NavLinksWithRoleProps {
-  role: string;
-}
-
 async function NavLinksWithRole() {
   const session = await auth();
 

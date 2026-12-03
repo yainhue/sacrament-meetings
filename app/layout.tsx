@@ -9,9 +9,18 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
+// export const metadata: Metadata = {
+//   title: "Sacrament Meeting Planner",
+//   description: "Plan, organize, and view sacrament meeting details",
+// };
+
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
+  title: {
+    default: "Yain Huento | Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
   description: "Plan, organize, and view sacrament meeting details",
+  metadataBase: new URL("https://sacrament-meetings-ruby-two.vercel.app"),
 };
 
 const today = new Date().toISOString().split("T")[0];

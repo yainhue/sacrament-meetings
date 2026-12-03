@@ -3,6 +3,11 @@ import MeetingCardList from "@/components/MeetingCardList";
 import { MeetingSearch } from "@/components/MeetingSearch";
 import { Pagination } from "@/components/Pagination";
 import { getMeetingsTotalPages } from "@/lib/meetings-db";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Meetings",
+};
 
 export default async function MeetingsPage(props: {
   searchParams?: Promise<{ query?: string; page?: string }>;
